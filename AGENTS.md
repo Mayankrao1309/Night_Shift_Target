@@ -4,3 +4,8 @@
 - Run tests with: node --test
 - Remove whole lines when removing code. Leave no blank line.
 - Never print secret values anywhere.
+- For secrets: read config only through src/config.js, never process.env directly elsewhere.
+- src/config.js must throw an error naming any missing variable at startup.
+- Add every new variable to .env.example with a placeholder, never the real value.
+- Make sure .env is listed in .gitignore.
+- Never print secret values anywhere. Tests must not depend on real credentials.
